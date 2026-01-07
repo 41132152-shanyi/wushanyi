@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>灰域行動 Gray Zone Ops</title>
+
+  <style>
+    /* 風格刻意陽春：黑白灰、無陰影、無漸層 */
+    body{
+      margin:0;
+      font-family: Arial, "Noto Sans TC", sans-serif;
+      line-height:1.6;
+      color:#111;
+      background:#fff;
+    }
+    a{ color:#111; text-decoration:none; }
+
+    header{
+      position: sticky;
+      top: 0;
+      background:#f2f2f2;
+      border-bottom:1px solid #ddd;
+      z-index: 10;
+    }
+    .wrap{ max-width: 1000px; margin:0 auto; padding: 0 16px; }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      height: 56px;
+    }
+    .logo{
+      font-weight:700;
+    }
+
+    .menu{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+    }
+    .menu > a, .menu button{
+      font: inherit;
+      border:1px solid transparent;
+      background: transparent;
+      padding: 6px 8px;
+      cursor:pointer;
+    }
+    .menu > a:hover, .menu button:hover{
+      border-color:#ccc;
+      background:#e9e9e9;
+    }
+
+    .dropdown{ position: relative; }
+    .panel{
+      position:absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 160px;
+      border:1px solid #ddd;
+      background:#fff;
+      display:none;
+    }
+    .dropdown.open .panel{ display:block; }
+    .panel a{
+      display:block;
+      padding: 8px 10px;
+      border-bottom:1px solid #eee;
+    }
+    .panel a:last-child{ border-bottom:none; }
+    .panel a:hover{ background:#f5f5f5; }
+
+    main section{
+      padding: 48px 0;
+      border-bottom: 1px solid #eee;
+    }
+    h1,h2{ margin: 0 0 12px; }
+    p{ margin: 0 0 10px; color:#333; }
+
+    .hero{
+      background:#fafafa;
+    }
+    .note{
+      font-size: 12px;
+      color:#666;
+      margin-top: 6px;
+    }
+
+    footer{
+      padding: 24px 0;
+      color:#666;
+      font-size: 12px;
+    }
+
+    @media (max-width: 600px){
+      .menu{ gap: 6px; flex-wrap: wrap; justify-content:flex-end; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <nav class="nav" aria-label="主要導覽">
+        <a class="logo" href="#top">灰域行動 Gray Zone Ops</a>
+
+        <div class="menu">
+          <a href="#intro">介紹</a>
+
+          <div class="dropdown" id="dd">
+            <button type="button" id="ddBtn" aria-haspopup="true" aria-expanded="false">
+              遊戲內容 ▼
+            </button>
+            <div class="panel" id="ddPanel" role="menu" aria-label="遊戲內容子選單">
+              <a href="#story" role="menuitem">世界觀</a>
+              <a href="#modes" role="menuitem">模式</a>
+              <a href="#faq" role="menuitem">FAQ</a>
+            </div>
+          </div>
+
+          <a href="#news">公告</a>
+          <a href="#download">下載</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <h1>四人小隊合作，完成任務後即刻撤離</h1>
+        <p>灰域行動 Gray Zone Ops 是一款任務制線上合作射擊遊戲。每局約 5 到 8 分鐘，主打分工、路線與撤離時機。</p>
+        <div class="note">提示：3D 畫面與移動速度較快，若不適請立即停止遊玩並休息。</div>
+      </div>
+    </section>
+
+    <section id="intro">
+      <div class="wrap">
+        <h2>介紹</h2>
+        <p>灰域行動 Gray Zone Ops 主打四人合作的 PVE 任務玩法</p>
+        <p>玩家要在封鎖區內完成目標，例如回收資料、破壞節點或護送載具</p>
+        <p>重點不是打得多，而是走得對、配合好、撤得出來</p>
+        <p>每局節奏短，適合快速重開與反覆練習分工</p>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="wrap">
+        <h2>世界觀</h2>
+        <p>近未來的灰域城市被自動化防衛系統接管，封鎖區內的通訊與能源逐步崩潰。玩家隸屬「回收小隊」，負責潛入封鎖區取回關鍵資料與資源，並在系統增援抵達前完成撤離。</p>
+      </div>
+    </section>
+
+    <section id="modes">
+      <div class="wrap">
+        <h2>模式</h2>
+        <p>回收任務：尋找指定目標物，取得後前往撤離點離開。
+        <p>中繼破壞：限時破壞兩處中繼節點，完成後立刻撤離。</p>
+        <p>護送運送：護送無人載具穿越路段並確保抵達終點。</p>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="wrap">
+        <h2>公告</h2>
+        <p>2025.12.01 伺服器例行維護 02:00–03:00，維護期間暫停登入。</p>
+        <p>2025.11.20 新增中繼破壞模式，並優化新手教學提示。</p>
+        <p>2025.11.19 新手教學更新</p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2>FAQ</h2>
+        <p>Q: 需要註冊嗎 A: 需要，使用 Email 建立帳號</p>
+        <p>Q: 免費嗎 A: 免費遊玩，外觀道具可選購</p>
+        <p>Q: 支援哪些平台 A: PC（Windows 10 以上）</p>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="wrap">
+        <h2>下載</h2>
+        <p>灰域行動 Gray Zone Ops for PC，安裝檔約 8GB，建議 16GB 記憶體。</p>
+        <button type="button" onclick="alert('TODO 這裡改成實際下載連結或移除 alert')">
+          下載遊戲
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">灰域行動 Gray Zone Ops｜本頁面僅供課堂作業與學術練習使用，非正式官方網站，無任何商業用途。</div>
+  </footer>
+
+  <script>
+    // 平滑捲動：點導覽連結時滑到區塊，並關閉下拉
+    const dd = document.getElementById("dd");
+    const ddBtn = document.getElementById("ddBtn");
+    const ddPanel = document.getElementById("ddPanel");
+
+    function openDD(){
+      dd.classList.add("open");
+      ddBtn.setAttribute("aria-expanded", "true");
+    }
+    function closeDD(){
+      dd.classList.remove("open");
+      ddBtn.setAttribute("aria-expanded", "false");
+    }
+
+    ddBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      dd.classList.contains("open") ? closeDD() : openDD();
+    });
+
+    // 點子選單後關閉
+    ddPanel.addEventListener("click", () => closeDD());
+
+    // 點空白處關閉
+    document.addEventListener("click", (e) => {
+      if(!dd.contains(e.target)) closeDD();
+    });
+
+    // Esc 關閉
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Escape") closeDD();
+    });
+
+    // 攔截頁內錨點，使用 scrollIntoView 更穩
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[href^='#']");
+      if(!a) return;
+
+      const id = a.getAttribute("href");
+      const target = document.querySelector(id);
+      if(!target) return;
+
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  </script>
+</body>
+</html>
